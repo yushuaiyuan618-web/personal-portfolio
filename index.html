@@ -1,311 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="喻帅源的家教简历网站，展示数学、英语、理科辅导经验与联系方式。" />
-  <meta name="author" content="喻帅源" />
-  <meta name="theme-color" content="#2563eb" />
-  <meta property="og:title" content="喻帅源 | 家教简历" />
-  <meta property="og:description" content="面向小学、初中数学英语与理科辅导的个人家教简历。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="zh_CN" />
-  <title>喻帅源 | 家教简历</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121213">
+  <meta name="author" content="喻帅源">
+  <meta name="description" content="喻帅源的个人作品集。探索本地 AI 学习助手、环境数据建模与数学教学设计，动手体验每个项目背后的方法。">
+  <meta property="og:title" content="喻帅源 · Shuaiyuan Yu | 个人作品集">
+  <meta property="og:description" content="AI 工程、环境研究与教学设计。三个项目，三个可以亲手验证的想法。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <title>喻帅源 · Shuaiyuan Yu | 个人作品集</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (location.hash || navigation?.type === "back_forward" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("ysy-opening-v1")) return;
+        sessionStorage.setItem("ysy-opening-v1", "seen");
+      } catch {}
+      document.documentElement.classList.add("show-opening");
+    })();
+  </script>
+  <script defer src="./js/sculpture.js"></script>
+  <script defer src="./js/main.js"></script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-
-  <nav class="nav" aria-label="主导航">
-    <a class="brand" href="#hero" aria-label="返回首页">
-      <span class="brand-mark">Y</span>
-      <span>喻帅源</span>
-    </a>
-    <button class="nav-toggle icon-button" type="button" aria-label="打开菜单" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="nav-links">
-      <a href="#profile">简介</a>
-      <a href="#subjects">科目</a>
-      <a href="#experience">经历</a>
-      <a href="#method">方案</a>
-      <a href="#contact">联系</a>
+  <div class="opening-slate" aria-hidden="true" inert>
+    <div class="opening-frame">
+      <div class="opening-signature"><span></span><i lang="en">Shuaiyuan Yu</i></div>
+      <p class="opening-question"><span>这个回答，</span><strong>能追溯到哪一行原文？</strong></p>
+      <div class="opening-rule"></div>
     </div>
-  </nav>
-
-  <header class="hero" id="hero">
-    <div class="hero-content reveal">
-      <p class="eyebrow">广州 · 本科在读 · 家教与助教经验</p>
-      <h1>小学、初中数学英语与理科辅导</h1>
-      <p class="hero-copy">
-        我擅长把知识点拆成清楚的步骤，结合错题复盘、阶段反馈和学习习惯训练，
-        帮助学生建立更稳定的解题思路和学习信心。
-      </p>
-      <div class="hero-actions">
-        <a class="button primary" href="#contact">
-          <span class="button-icon" aria-hidden="true">→</span>
-          联系我
-        </a>
-        <a class="button secondary" href="#experience">查看经历</a>
-      </div>
-      <dl class="quick-facts" aria-label="关键数据">
-        <div>
-          <dt>GPA</dt>
-          <dd>4.12 / 5</dd>
-        </div>
-        <div>
-          <dt>专业排名</dt>
-          <dd>前 5%</dd>
-        </div>
-        <div>
-          <dt>辅导经验</dt>
-          <dd>3 年</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="hero-visual reveal" aria-label="辅导流程示意">
-      <div class="lesson-card">
-        <div class="lesson-top">
-          <span class="mini-icon">∑</span>
-          <div>
-            <strong>一节课的节奏</strong>
-            <small>诊断 · 讲解 · 练习 · 反馈</small>
-          </div>
-        </div>
-        <div class="lesson-bars" aria-hidden="true">
-          <span style="--w: 88%"></span>
-          <span style="--w: 72%"></span>
-          <span style="--w: 94%"></span>
-        </div>
-        <ul class="lesson-list">
-          <li><span></span>先找卡点，再讲方法</li>
-          <li><span></span>同类题迁移训练</li>
-          <li><span></span>课后反馈与复盘</li>
-        </ul>
+  </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 10 7-10 7z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M17 7c-1.5-.5-3-.7-5-.7-5.6 0-10 2.7-10 6s4.4 6 10 6 10-2.7 10-6c0-1.2-.6-2.3-1.6-3.2M14 3.2 17.8 7l-4 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  </svg>
+  <a class="skip" href="#work">跳到精选作品</a>
+  <header class="masthead" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="喻帅源，返回首页"><img src="./assets/favicon.svg" width="34" height="34" alt=""><strong>YSY<span>.</span></strong><span class="brand-rule"></span><span class="brand-label">个人作品集</span></a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#top" aria-current="location">首页</a><a href="#work">精选作品</a><a href="#about">关于我</a>
+      </nav>
+      <div class="bar-end"><a class="head-contact" href="#contact">联系我 <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+        <button class="menu-toggle icon-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><svg class="icon"><use href="#menu-icon"/></svg></button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动导航" hidden><a href="#top">首页</a><a href="#work">精选作品</a><a href="#about">关于我</a><a href="#contact">联系我</a></nav>
   </header>
-
-  <main id="main">
-    <section class="section" id="profile">
-      <div class="section-heading reveal">
-        <p>Profile</p>
-        <h2>个人简介</h2>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <p class="kicker"><span class="lead-line"></span> PERSONAL PORTFOLIO <span class="muted-slash">/</span> 2026</p>
+        <h1 id="hero-name">喻帅源<span lang="en">Shuaiyuan Yu<span class="name-period">.</span></span></h1>
+        <p class="intro">我研究大语言模型，也用 AI 工具做学习助手。<br>这里收录了我的项目，以及你可以动手试试的实验。</p>
+        <div class="hero-actions"><a class="btn primary" href="#work">探索作品 <svg class="icon"><use href="#arrow-down"/></svg></a><a class="link-btn" href="#about">关于我 <svg class="icon"><use href="#arrow-up-right"/></svg></a></div>
+        <div class="location"><svg class="icon"><use href="#pin"/></svg><span>GUANGZHOU, CN</span><i></i><time id="local-clock" aria-label="广州当地时间">UTC+8</time></div>
       </div>
-      <div class="profile-grid">
-        <article class="panel reveal">
-          <h3>关于我</h3>
-          <p>
-            华南农业大学环境科学（国际）专业本科在读，数学基础扎实，英语学习经历较完整。
-            有新东方助教、广州家教、奥数与理科冲刺辅导等经历，熟悉小学高年级到初中阶段学生的学习节奏。
-          </p>
-          <p>
-            教学风格偏耐心细致，重视课前准备、课后反馈和错题归因。比起只讲答案，我更关注学生能否复述思路、
-            独立迁移到同类题型，并逐步形成稳定的学习方法。
-          </p>
-        </article>
-        <aside class="panel profile-card reveal">
-          <h3>基本信息</h3>
-          <dl>
-            <div><dt>姓名</dt><dd>喻帅源</dd></div>
-            <div><dt>所在地</dt><dd>广州</dd></div>
-            <div><dt>状态</dt><dd>本科在读</dd></div>
-            <div><dt>方向</dt><dd>数学 / 英语 / 理科</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section muted" id="subjects">
-      <div class="section-heading reveal">
-        <p>Subjects</p>
-        <h2>可辅导方向</h2>
-      </div>
-      <div class="filter-bar reveal" aria-label="筛选辅导科目">
-        <button class="filter-chip active" type="button" data-filter="all">全部</button>
-        <button class="filter-chip" type="button" data-filter="math">数学</button>
-        <button class="filter-chip" type="button" data-filter="english">英语</button>
-        <button class="filter-chip" type="button" data-filter="science">理科</button>
-      </div>
-      <div class="card-grid three subject-grid">
-        <article class="card subject-card reveal" data-category="math">
-          <span class="card-icon">∑</span>
-          <h3>小学数学与奥数</h3>
-          <p>五六年级奥数、几何面积、简单方程、鸡兔同笼、小升初衔接与拓展训练。</p>
-          <button class="text-button" type="button" data-tip="适合需要拓展思维、准备小升初或数学兴趣提升的学生。">查看适合学生</button>
-        </article>
-        <article class="card subject-card reveal" data-category="math science">
-          <span class="card-icon">△</span>
-          <h3>初中数学与理科</h3>
-          <p>初一全科作业辅导、初二数学方法训练、初三物理化学生物与数学冲刺。</p>
-          <button class="text-button" type="button" data-tip="适合基础需要梳理、题型迁移不稳定或临近考试的学生。">查看适合学生</button>
-        </article>
-        <article class="card subject-card reveal" data-category="english">
-          <span class="card-icon">A</span>
-          <h3>英语基础与表达</h3>
-          <p>CET-4、CET-6 已通过，IELTS 6.5，可辅助词汇、阅读、写作与口语表达训练。</p>
-          <button class="text-button" type="button" data-tip="适合需要补词汇、阅读理解、写作表达和口语信心的学生。">查看适合学生</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="section-heading reveal">
-        <p>Experience</p>
-        <h2>家教与助教经历</h2>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item reveal open">
-          <div class="timeline-date">2024.09 - 2025.02</div>
-          <div class="timeline-content">
-            <button class="timeline-toggle" type="button" aria-expanded="true">
-              <span>新东方教育科技集团 · 实习助教</span>
-              <span class="toggle-mark" aria-hidden="true"></span>
-            </button>
-            <div class="timeline-body">
-              <p>面向小学和初中学生的数学、英语学习支持，协助课堂管理、作业批改和课后答疑。</p>
-              <ul>
-                <li>跟进 30+ 名学生学习进度，帮助主讲老师维护课堂节奏。</li>
-                <li>定期反馈学习情况，协助家长理解学生的阶段问题和改进方向。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2024.09 - 2025.06</div>
-          <div class="timeline-content">
-            <button class="timeline-toggle" type="button" aria-expanded="false">
-              <span>广州家庭教师 · 初一全科辅导</span>
-              <span class="toggle-mark" aria-hidden="true"></span>
-            </button>
-            <div class="timeline-body">
-              <p>辅导作业、讲解课堂未掌握知识点，帮助学生梳理每日学习任务。</p>
-              <ul>
-                <li>重点处理听课断点、基础题型和作业订正。</li>
-                <li>通过固定反馈降低学习压力，让学生更能跟上课堂进度。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2024.05 - 2025.05</div>
-          <div class="timeline-content">
-            <button class="timeline-toggle" type="button" aria-expanded="false">
-              <span>小学五六年级奥数辅导</span>
-              <span class="toggle-mark" aria-hidden="true"></span>
-            </button>
-            <div class="timeline-body">
-              <p>围绕奥数专题和小升初准备进行系统训练。</p>
-              <ul>
-                <li>覆盖鸡兔同笼、方程、几何面积、立体图形等专题。</li>
-                <li>重视结构化解题和独立思考能力训练。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2025.03 - 2025.06</div>
-          <div class="timeline-content">
-            <button class="timeline-toggle" type="button" aria-expanded="false">
-              <span>初三毕业生 · 理科冲刺</span>
-              <span class="toggle-mark" aria-hidden="true"></span>
-            </button>
-            <div class="timeline-body">
-              <p>主攻物理、化学、生物与数学，围绕中考节奏查漏补缺。</p>
-              <ul>
-                <li>用专题复习和错题归类提升答题稳定性。</li>
-                <li>帮助学生在阶段测验中看到可量化进步。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section muted" id="method">
-      <div class="section-heading reveal">
-        <p>Method</p>
-        <h2>辅导方案</h2>
-      </div>
-      <div class="method-layout">
-        <div class="tabs reveal" role="tablist" aria-label="辅导方案">
-          <button class="tab active" type="button" data-tab="diagnose">课前诊断</button>
-          <button class="tab" type="button" data-tab="practice">课中训练</button>
-          <button class="tab" type="button" data-tab="review">课后复盘</button>
+      <figure class="lab" id="lab" aria-label="可交互的三维形态实验">
+        <div class="stage" id="stage">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="stage-header"><span class="lab-label"><b></b> FORM LAB</span><button id="motion" class="motion" type="button" aria-label="暂停自动旋转"><span id="motion-word">LIVE</span><svg class="icon"><use href="#pause"/></svg></button></div>
+          <canvas id="sculpture" tabindex="0" aria-label="三维雕塑。拖动或使用方向键旋转。">三维雕塑，可用下方按钮切换形态。</canvas>
+          <div class="drag-hint"><svg class="icon"><use href="#rotate"/></svg><span>拖动旋转</span></div>
         </div>
-        <div class="tab-panels reveal">
-          <article class="tab-panel active" data-panel="diagnose">
-            <h3>先找问题，而不是直接刷题</h3>
-            <p>通过作业、错题和口头复述判断学生卡在概念、步骤、计算还是题意理解。</p>
-          </article>
-          <article class="tab-panel" data-panel="practice">
-            <h3>同类题分层练习</h3>
-            <p>先做基础题稳定方法，再做变式题训练迁移，最后让学生独立讲解关键步骤。</p>
-          </article>
-          <article class="tab-panel" data-panel="review">
-            <h3>把进步变成可追踪记录</h3>
-            <p>课后整理卡点、完成情况和下次重点，让家长和学生都清楚下一步怎么做。</p>
-          </article>
+        <figcaption class="lab-caption">
+          <div aria-live="polite" class="figure-name"><span id="figure-index">FIG. 01</span><i></i><strong id="figure-name">三叶结</strong><span id="figure-en">TREFOIL KNOT</span></div>
+          <div class="figure-nav"><button type="button" aria-label="上一个形态" id="prev-form"><svg class="icon"><use href="#chevron-left"/></svg></button><button type="button" aria-label="下一个形态" id="next-form"><svg class="icon"><use href="#chevron-right"/></svg></button></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="works" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-top"><div><p class="kicker"><span class="lead-line"></span> SELECTED WORK</p><h2 id="work-title">精选作品<span class="work-count">/ 03</span></h2></div>
+          <div class="filters" aria-label="按作品类型筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="ai" aria-pressed="false">AI 工程</button><button type="button" data-filter="research" aria-pressed="false">数据研究</button><button type="button" data-filter="teaching" aria-pressed="false">教学设计</button></div>
         </div>
+        <div class="work-grid">
+          <article class="work-card" data-kind="ai">
+            <button class="card-open" type="button" data-open="ai" aria-haspopup="dialog" aria-label="查看本地 AI 学习助手">
+              <span class="cover cover-ai"><img src="./assets/retrieval.webp" width="900" height="540" alt="三层悬浮的检索索引板，由穿过中心的虚线连接"><span class="cover-label">SYS—01 / RETRIEVAL</span><span class="cover-corner">A</span></span>
+              <span class="card-details"><span class="card-meta">AI ENGINEERING <i></i> AI 工程</span><span class="card-title">本地 AI 学习助手<svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="card-summary">让学习资料成为每个回答可以回溯的依据。</span></span>
+            </button>
+          </article>
+          <article class="work-card" data-kind="research">
+            <button class="card-open" type="button" data-open="research" aria-haspopup="dialog" aria-label="查看纳米颗粒粒径建模">
+              <span class="cover cover-research"><img src="./assets/particles.webp" width="900" height="540" alt="由银灰色球体聚成的颗粒结构示意"><span class="cover-label">EXP—02 / PARTICLES</span><span class="cover-corner">B</span></span>
+              <span class="card-details"><span class="card-meta">DATA RESEARCH <i></i> 数据研究</span><span class="card-title">纳米颗粒粒径建模<svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="card-summary">用分组验证，检验环境数据模型的泛化能力。</span></span>
+            </button>
+          </article>
+          <article class="work-card" data-kind="teaching">
+            <button class="card-open" type="button" data-open="teaching" aria-haspopup="dialog" aria-label="查看几何解题工作坊">
+              <span class="cover cover-math"><img src="./assets/geometry.webp" width="900" height="540" alt="带辅助圆、顶点和尺寸标记的几何作图"><span class="cover-label">EDU—03 / GEOMETRY</span><span class="cover-corner">C</span></span>
+              <span class="card-details"><span class="card-meta">LEARNING DESIGN <i></i> 教学设计</span><span class="card-title">几何解题工作坊<svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="card-summary">通过拼合与变式，引导学生自己推导面积公式。</span></span>
+            </button>
+          </article>
+        </div><p class="sr-only" id="filter-status" aria-live="polite"></p>
       </div>
     </section>
-
-    <section class="section" id="results">
-      <div class="section-heading reveal">
-        <p>Strengths</p>
-        <h2>我的辅导优势</h2>
-      </div>
-      <div class="card-grid two">
-        <article class="card strength-card reveal">
-          <span class="card-icon">✓</span>
-          <h3>讲清楚思路</h3>
-          <p>从审题、建模、计算到检查，每一步都尽量让学生说得出来、做得出来。</p>
-        </article>
-        <article class="card strength-card reveal">
-          <span class="card-icon">↻</span>
-          <h3>及时反馈</h3>
-          <p>课后整理学生卡点，给出下一次课的重点，让家长能了解学习进展。</p>
-        </article>
-        <article class="card strength-card reveal">
-          <span class="card-icon">▦</span>
-          <h3>适合长期陪跑</h3>
-          <p>关注学习习惯、错题复盘和阶段目标，不只解决当天作业。</p>
-        </article>
-        <article class="card strength-card reveal">
-          <span class="card-icon">◇</span>
-          <h3>沟通耐心</h3>
-          <p>面对基础薄弱或信心不足的学生，会先建立节奏，再逐步提高要求。</p>
-        </article>
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div><p class="kicker"><span class="lead-line"></span> ABOUT ME</p><h2 id="about-title">关于我</h2></div>
+      <div class="about-main">
+        <p class="about-lead">我是一名大语言模型研究者。</p>
+        <p>我用 AI 工具写代码、做原型，把想法做成可以试用的东西。开发本地学习助手时，我给每个有资料依据的回答加上引用，让读者点开就能找到对应的原文。</p>
+        <p>做家教和助教时，我常请学生讲讲自己的推导过程。现在读模型的回答，我也保留着这个习惯，希望弄清楚它的依据在哪里。</p>
+        <div class="about-links"><a href="https://github.com/yushuaiyuan618-web" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#arrow-up-right"/></svg></a><a href="#lab">玩玩首页的形态实验 <svg class="icon"><use href="#arrow-up-right"/></svg></a></div>
       </div>
     </section>
-
-    <section class="section contact" id="contact">
-      <div class="contact-inner reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>欢迎通过邮箱联系我</h2>
-          <p>For academic, tutoring, or AI education collaboration, please contact me via email.</p>
-        </div>
-        <button class="email-card" type="button" data-copy="yushuaiyuan618@gmail.com">
-          <span>点击复制邮箱</span>
-          <strong>yushuaiyuan618@gmail.com</strong>
-        </button>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid">
+      <div><p class="kicker"><span class="lead-line"></span> GET IN TOUCH</p><h2 id="contact-title">来聊聊<span class="serif">.</span></h2><p>关于 AI 学习工具、数据研究，或一道有意思的数学题。</p></div>
+      <div class="contact-actions">
+        <div class="email-row"><span class="email-kind">QQ 邮箱</span><div class="email-line">
+          <a class="email-link" href="mailto:2863488110@qq.com">2863488110@qq.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <button class="copy-email" type="button" aria-label="复制 QQ 邮箱"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>复制</span></button>
+        </div></div>
+        <div class="email-row"><span class="email-kind">Gmail</span><div class="email-line">
+          <a class="email-link" href="mailto:yushuaiyuan618@gmail.com">yushuaiyuan618@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <button class="copy-email" type="button" aria-label="复制 Gmail"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>复制</span></button>
+        </div></div>
+        <span id="copy-status" class="sr-only" aria-live="polite"></span>
       </div>
-    </section>
+    </div></section>
   </main>
-
-  <footer class="footer">
-    <p>© 2026 喻帅源 · 家教简历</p>
-    <button class="back-top" type="button">返回顶部</button>
-  </footer>
-
-  <div class="tip-popover" role="status" aria-live="polite"></div>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="./js/main.js"></script>
-</body>
-</html>
+  <footer class="wrap footer"><span>© 2026 SHUAIYUAN YU</span><a href="#top">返回顶部 ↑</a></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell"><header class="dialog-top"><span class="kicker" id="dialog-index">PROJECT</span><button class="icon-btn" type="button" id="close-dialog" aria-label="关闭项目详情" autofocus><svg class="icon"><use href="#close"/></svg></button></header>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body></html>
