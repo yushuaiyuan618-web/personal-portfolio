@@ -107,3 +107,66 @@ dialog::backdrop{background:#060606bf;backdrop-filter:blur(7px)}body.modal-open{
   .email-kind { display:flex; align-items:center; min-height:27px; padding-right:60px }
   .email-row .copy-email { position:absolute; top:5px; right:0 }
 }
+
+/* Repository and source links */
+.github-nav,.lab-source,.work-links a,.source-index a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#c8c8c4;
+  font-size:.875rem;
+  line-height:1.45;
+  transition:color .18s;
+}
+.github-nav { min-height:40px; padding-inline:5px; font-weight:500 }
+.github-nav .icon { width:19px; height:19px }
+.figure-nav { align-items:center }
+.lab-source { gap:5px; margin-right:10px; font-size:.8125rem; min-height:32px }
+.lab-source .icon { width:16px; height:16px }
+.work-grid { align-items:stretch }
+.work-card { display:flex; flex-direction:column }
+.card-open { margin-bottom:16px }
+.work-links {
+  margin-top:auto;
+  border-top:1px solid #3a3a3a;
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.15vw,20px);
+  padding-top:4px;
+}
+.work-links a { min-height:40px }
+.work-links a + a::before { content:""; height:13px; width:1px; background:#474748; margin-right:clamp(4px,.6vw,12px) }
+.work-links .icon,.source-index .icon { width:16px; height:16px }
+.source-index { margin-top:24px }
+.source-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-bottom:6px }
+.source-heading h3 { margin:0; font-size:1rem; font-weight:550 }
+.source-heading a { font: .8125rem/1.5 var(--mono); min-height:36px }
+.source-files { border-bottom:1px solid var(--line) }
+.source-files a { display:grid; grid-template-columns:auto 1fr auto; gap:12px; padding:12px 0; border-top:1px solid var(--line); color:var(--text) }
+.source-files code { font: .8125rem/1.45 var(--mono); color:var(--dim); overflow-wrap:anywhere }
+.source-files .icon { color:var(--dim) }
+#source-location { display:inline-block; padding:10px 0 3px; font-size:.8125rem; color:#d6d6d2; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere }
+.github-nav:hover,.lab-source:hover,.work-links a:hover,.source-index a:hover,#source-location:hover,
+.source-files a:hover code,.source-files a:hover .icon { color:#fff }
+.work-links a:hover,.source-heading a:hover,.source-files a:hover span,.lab-source:hover { text-decoration:underline; text-underline-offset:4px }
+.dialog-bottom { justify-content:flex-end }
+.dialog-bottom #next-project { font-size:.875rem }
+@media(max-width:920px) {
+  .github-nav span { display:none }
+  .work-links a { gap:5px; font-size:.8125rem }
+  .lab-source { margin-right:4px }
+}
+@media(min-width:681px) and (max-width:830px), (max-width:390px) {
+  .figure-name #figure-en { display:none }
+  .figure-name { gap:7px }
+}
+@media(max-width:680px) {
+  .github-nav { padding:0 3px; min-width:26px; justify-content:center }
+  .work-links a { gap:8px; font-size:.875rem }
+  .card-open { margin-bottom:12px }
+  .work-links { padding-top:2px }
+}
+@media(max-width:570px) {
+  .source-files a { grid-template-columns:auto 1fr; gap:3px 10px }
+  .source-files code { grid-column:2; font-size:.75rem }
+}

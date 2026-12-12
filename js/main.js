@@ -22,7 +22,6 @@
   } else {
     opening.remove();
   }
-  const icon = '<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>';
   const menu = $("#mobile-nav");
   const menuToggle = $(".menu-toggle");
   function closeMenu(){
@@ -89,21 +88,47 @@
     });
   });
 
+  // Pin line references to the code and notes used by these demos.
+  const account = "https://github.com/yushuaiyuan618-web";
+  const studyRepo = {
+    name: "ai-study-assistant",
+    revision: "734d679489b883ed6f04d179f4cf651f5830bed7"
+  };
+  const siteRepo = {
+    name: "personal-portfolio",
+    revision: "bd8b06a28c28b235c0869bd08c3f02a8fdaca487"
+  };
+  function fileUrl(repo, path, lines) {
+    return `${account}/${repo.name}/blob/${repo.revision}/${path}#${lines}`;
+  }
   const projects = {
     ai: {
       number:"01", english:"AI ENGINEERING", title:"本地 AI 学习助手",
       intro:"我把双语问答、测验和学习计划接入本地模型。阅读资料时，系统先检索相关段落，再结合原文回答，读者可以顺着引用检查依据。",
       skills:["本地推理","文档检索","双语交互"],
+      repo: studyRepo,
+      files: [
+        {label:"检索相关段落", path:"app/rag_service.py", lines:"L289-L322"},
+        {label:"解析上传文档", path:"app/document_service.py", lines:"L193-L227"},
+        {label:"结合原文生成回答", path:"app/ai_service.py", lines:"L533-L559"},
+        {label:"返回回答与引用来源", path:"app/rag_service.py", lines:"L387-L397"}
+      ],
       demo:`<span class="sample-label">项目样例 · 文档问答回放</span><h3>一个回答，如何回到原文？</h3>
         <div class="demo-controls" aria-label="选择示例问题">
           <button type="button" data-topic="0" aria-pressed="true">训练、验证和测试各做什么？</button><button type="button" data-topic="1" aria-pressed="false">学习率有什么用？</button><button type="button" data-topic="2" aria-pressed="false">怎样识别过拟合？</button>
-        </div><p class="answer" aria-live="polite"></p><details class="source"><summary>查看引用原文</summary><blockquote lang="en"></blockquote><p class="demo-note" id="source-location"></p></details>`,
-      url:"https://github.com/yushuaiyuan618-web/ai-study-assistant",link:"查看项目源码"
+        </div><p class="answer" aria-live="polite"></p><details class="source"><summary>查看引用原文</summary>
+          <blockquote lang="en"></blockquote>
+          <a id="source-location" target="_blank" rel="noopener noreferrer"></a>
+        </details>`
     },
     research: {
       number:"02", english:"DATA RESEARCH", title:"纳米颗粒粒径建模",
       intro:"我用实验测量数据研究二氧化钛颗粒在模拟肺液中的粒径。同一次实验会产生多个时间点的记录，划分数据时要把这些记录放在一起。下面用六组虚构实验演示这个过程。",
       skills:["数据质控","分组验证","模型评估"],
+      repo: siteRepo,
+      files: [
+        {label:"五折分组与测试集隔离演示", path:"js/main.js", lines:"L142-L170"}
+      ],
       demo:`<span class="sample-label">方法演示 · 合成样例</span><h3>独立测试集留出后，哪些数据会轮换？</h3>
         <p class="demo-note">A–F 各代表一次独立实验，数字代表同次实验的三个测量时间点。</p>
         <div class="holdout"><div><h4>独立测试集 · 预先封存</h4><p>F 的所有记录留到最终评估。</p></div><div class="samples" id="test-samples"></div></div>
@@ -117,6 +142,10 @@
       number:"03", english:"LEARNING DESIGN", title:"几何解题工作坊",
       intro:"在小学奥数辅导中，我常请学生先拼图，再用自己的话解释公式。这个小实验重现了其中一种方法。改变上底，看看两份相同的直角梯形能拼出什么。",
       skills:["几何可视化","变式练习","解题表达"],
+      repo: siteRepo,
+      files: [
+        {label:"梯形拼合与面积计算演示", path:"js/main.js", lines:"L171-L200"}
+      ],
       demo:`<span class="sample-label">教学演示 · 面积推导</span><h3>梯形面积为什么要除以二？</h3>
         <div class="demo-controls" aria-label="切换梯形视图"><button type="button" data-pair="single" aria-pressed="true">单个梯形</button><button type="button" data-pair="pair" aria-pressed="false">拼成矩形</button></div>
         <canvas class="demo-canvas" id="geometry" role="img" aria-label="直角梯形示意"></canvas>
@@ -124,10 +153,42 @@
         <p class="math-result" id="area" aria-live="polite"></p>`
     }
   };
+  function repoLink(project, label) {
+    const url = account + "/" + project.repo.name;
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}，在 GitHub 查看${project.title}的${project.repo === siteRepo ? "演示" : "项目"}仓库">
+      <svg class="icon" aria-hidden="true"><use href="#github"/></svg>${label}
+    </a>`;
+  }
+  function codeLink(project, file, shortLabel) {
+    const url = fileUrl(project.repo, file.path, file.lines);
+    const content = shortLabel || `<span>${file.label}</span><code>${file.path}</code>`;
+    const label = shortLabel ? shortLabel + "，" + file.label : file.label;
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}，在 GitHub 查看 ${file.path}">
+      <svg class="icon" aria-hidden="true"><use href="#code"/></svg>${content}
+    </a>`;
+  }
+  for (const card of cards) {
+    const project = projects[card.dataset.kind];
+    const isDemo = project.repo === siteRepo;
+    card.insertAdjacentHTML("beforeend", `
+      <div class="work-links">
+        ${repoLink(project, isDemo ? "本站仓库" : "项目仓库")}
+        ${codeLink(project, project.files[0], isDemo ? "演示源码" : "检索源码")}
+      </div>`);
+  }
+  function projectSources(project) {
+    return `<section class="source-index" aria-label="GitHub 源码">
+      <div class="source-heading">
+        <h3>${project.repo === siteRepo ? "演示源码" : "项目源码"}</h3>
+        ${repoLink(project,project.repo.name)}
+      </div>
+      <div class="source-files">${project.files.map(file => codeLink(project,file)).join("")}</div>
+    </section>`;
+  }
   const topics=[
-    {answer:"训练集用来拟合模型参数。验证集用来比较候选模型、超参数和预处理方案。独立测试集在开发前就留出，等方案确定后才用来评估泛化表现。用测试结果反复挑方案，会让最终评估偏乐观。",quote:"The training set is used to fit model parameters. The validation set is used during development to compare choices such as model settings and preprocessing. The test set should remain separate until the end so it can provide a less biased estimate of performance on unseen data.",heading:"Training, validation, and test data"},
-    {answer:"学习率决定每次更新参数的步长。步子太大可能越过合适的位置，太小则会让训练变慢。",quote:"The learning rate controls the size of each update. A rate that is too large can overshoot useful parameter values, while a rate that is too small can make training unnecessarily slow.",heading:"Gradient descent"},
-    {answer:"如果模型在训练样本上表现很好，换到新样本上却明显变差，就值得检查它是否学到了训练集特有的噪声。",quote:"Overfitting happens when a model learns details or noise that are specific to the training data and then performs poorly on new examples.",heading:"Overfitting"}
+    {answer:"训练集用来拟合模型参数。验证集用来比较候选模型、超参数和预处理方案。独立测试集在开发前就留出，等方案确定后才用来评估泛化表现。用测试结果反复挑方案，会让最终评估偏乐观。",quote:"The training set is used to fit model parameters. The validation set is used during development to compare choices such as model settings and preprocessing. The test set should remain separate until the end so it can provide a less biased estimate of performance on unseen data.",line:9},
+    {answer:"学习率决定每次更新参数的步长。步子太大可能越过合适的位置，太小则会让训练变慢。",quote:"The learning rate controls the size of each update. A rate that is too large can overshoot useful parameter values, while a rate that is too small can make training unnecessarily slow.",line:13},
+    {answer:"如果模型在训练样本上表现很好，换到新样本上却明显变差，就值得检查它是否学到了训练集特有的噪声。",quote:"Overfitting happens when a model learns details or noise that are specific to the training data and then performs poorly on new examples.",line:17}
   ];
   function selectButton(buttons,chosen){buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===chosen)))}
   function aiDemo(){
@@ -135,7 +196,10 @@
     function select(b){
       selectButton(buttons,b);
       const t=topics[Number(b.dataset.topic)];$(".answer").textContent=t.answer;
-      $(".source blockquote").textContent=t.quote;$("#source-location").textContent="sample_study_notes.txt · "+t.heading;
+      $(".source blockquote").textContent=t.quote;
+      const reference = $("#source-location");
+      reference.href = fileUrl(studyRepo,"examples/sample_study_notes.txt","L"+t.line);
+      reference.textContent = "GitHub · sample_study_notes.txt · 第 "+t.line+" 行";
     }
     buttons.forEach(b=>b.addEventListener("click",()=>select(b)));select(buttons[0]);
   }
@@ -206,7 +270,8 @@
     $("#dialog-index").textContent="PROJECT "+project.number+" / "+project.english;
     $("#dialog-content").innerHTML=`<h2 class="dialog-title" id="dialog-title">${project.title}</h2><p class="dialog-intro">${project.intro}</p>
       <div class="pills">${project.skills.map(s=>"<span>"+s+"</span>").join("")}</div><section class="demo">${project.demo}</section>
-      <div class="dialog-bottom">${project.url?`<a href="${project.url}" target="_blank" rel="noopener noreferrer">${project.link} ${icon}</a>`:""}<button type="button" id="next-project">下一个作品 →</button></div>`;
+      ${projectSources(project)}
+      <div class="dialog-bottom"><button type="button" id="next-project">下一个作品</button></div>`;
     if(!dialog.open){dialog.showModal();document.body.classList.add("modal-open")}
     dialog.scrollTop=0;$("#close-dialog").focus({preventScroll:true});
     if(key==="ai") aiDemo();else if(key==="research") researchDemo();else cleanup=geometryDemo();

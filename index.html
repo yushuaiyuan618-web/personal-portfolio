@@ -47,6 +47,10 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
     <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.19 1.19a11.14 11.14 0 0 1 5.82 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
   </svg>
   <a class="skip" href="#work">跳到精选作品</a>
   <header class="masthead" id="top">
@@ -55,7 +59,11 @@
       <nav class="desktop-nav" aria-label="主导航">
         <a href="#top" aria-current="location">首页</a><a href="#work">精选作品</a><a href="#about">关于我</a>
       </nav>
-      <div class="bar-end"><a class="head-contact" href="#contact">联系我 <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      <div class="bar-end">
+        <a class="github-nav" href="https://github.com/yushuaiyuan618-web?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看所有公开项目">
+          <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+        </a>
+        <a class="head-contact" href="#contact">联系我 <svg class="icon"><use href="#arrow-up-right"/></svg></a>
         <button class="menu-toggle icon-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><svg class="icon"><use href="#menu-icon"/></svg></button>
       </div>
     </div>
@@ -79,7 +87,12 @@
         </div>
         <figcaption class="lab-caption">
           <div aria-live="polite" class="figure-name"><span id="figure-index">FIG. 01</span><i></i><strong id="figure-name">三叶结</strong><span id="figure-en">TREFOIL KNOT</span></div>
-          <div class="figure-nav"><button type="button" aria-label="上一个形态" id="prev-form"><svg class="icon"><use href="#chevron-left"/></svg></button><button type="button" aria-label="下一个形态" id="next-form"><svg class="icon"><use href="#chevron-right"/></svg></button></div>
+          <div class="figure-nav">
+            <a class="lab-source" href="https://github.com/yushuaiyuan618-web/personal-portfolio/blob/main/js/sculpture.js" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看三维雕塑源码">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>源码
+            </a>
+            <button type="button" aria-label="上一个形态" id="prev-form"><svg class="icon"><use href="#chevron-left"/></svg></button><button type="button" aria-label="下一个形态" id="next-form"><svg class="icon"><use href="#chevron-right"/></svg></button>
+          </div>
         </figcaption>
       </figure>
     </section>
@@ -116,7 +129,7 @@
         <p class="about-lead">我是一名大语言模型研究者。</p>
         <p>我用 AI 工具写代码、做原型，把想法做成可以试用的东西。开发本地学习助手时，我给每个有资料依据的回答加上引用，让读者点开就能找到对应的原文。</p>
         <p>做家教和助教时，我常请学生讲讲自己的推导过程。现在读模型的回答，我也保留着这个习惯，希望弄清楚它的依据在哪里。</p>
-        <div class="about-links"><a href="https://github.com/yushuaiyuan618-web" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#arrow-up-right"/></svg></a><a href="#lab">玩玩首页的形态实验 <svg class="icon"><use href="#arrow-up-right"/></svg></a></div>
+        <div class="about-links"><a href="https://github.com/yushuaiyuan618-web" target="_blank" rel="noopener noreferrer">GitHub 主页</a><a href="#lab">玩玩首页的形态实验 <svg class="icon"><use href="#arrow-up-right"/></svg></a></div>
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid">
