@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI 学习助手网页版。自定义学习时长，制作复习卡片，优先练习容易忘记的问题。">
+    <title>AI 学习助手 · 网页版</title>
+    <link rel="icon" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="study.css">
+    <link rel="stylesheet" href="browser.css">
+</head>
+<body>
+    <header class="site-bar">
+        <div class="site-wrap">
+            <img src="logo.svg" width="32" height="32" alt="">
+            <strong data-i18n="title"></strong>
+            <a href="../" data-i18n="portfolio"></a>
+            <button class="secondary" type="button" id="language" data-i18n="switchLanguage"></button>
+        </div>
+    </header>
+    <main class="site-wrap">
+        <section class="study-intro">
+            <div>
+                <h1 data-i18n="welcome"></h1>
+                <p data-i18n="instructions"></p>
+            </div>
+            <div class="focus-box">
+    <span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 3-3m3-3 2-2"/></svg><span data-i18n="focus"></span>
+        <button type="button" id="editTimer" aria-haspopup="dialog" data-i18n="editTimer"></button>
+    </span>
+    <div><strong id="timer" role="timer">25:00</strong>
+        <button id="playTimer" type="button" data-i18n-aria-label="startTimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+        <button id="resetTimer" type="button" data-i18n-aria-label="resetTimer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+    </div>
+</div>
+<dialog id="focusDialog" aria-labelledby="focusTitle">
+    <form id="focusForm">
+        <header><h2 id="focusTitle" data-i18n="focus"></h2>
+            <button id="closeTimer" type="button" data-i18n-aria-label="closeTimer">×</button>
+        </header>
+        <div class="focus-live">
+            <strong id="focusClock" role="timer"></strong>
+            <span id="focusStatus" role="status"></span>
+            <div><button type="button" id="toggleFocus" class="secondary"></button>
+                <button type="button" id="resetFocus" class="text-link" data-i18n="resetTimer"></button>
+            </div>
+        </div>
+        <div class="focus-presets">
+            <button type="button" data-minutes="15"></button>
+            <button type="button" data-minutes="25"></button>
+            <button type="button" data-minutes="45"></button>
+            <button type="button" data-minutes="60"></button>
+        </div>
+        <div class="focus-inputs">
+            <label><span data-i18n="minutes"></span><input type="number" id="focusMinutes" min="0" step="1" required inputmode="numeric"></label>
+            <label><span data-i18n="seconds"></span><input type="number" id="focusSeconds" min="0" max="59" step="1" required inputmode="numeric"></label>
+        </div>
+        <p id="focusHint" class="muted" role="status"></p>
+        <footer><button class="secondary" type="submit" id="saveFocus" data-i18n="saveTimer"></button>
+            <button class="primary" type="submit" id="startFocus"></button></footer>
+    </form>
+</dialog>
+        </section>
+        <div class="study-row browser-tools">
+            <button type="button" id="examples" class="text-link" data-i18n="examples"></button>
+            <a href="#full" data-i18n="getFull"></a>
+        </div>
+        <p class="muted" id="temporary" role="alert" data-i18n="temporary" hidden></p>
+        <p id="studyNotice" role="status" hidden></p>
+        <span id="dueBadge" aria-hidden="true"></span><span id="reviewHint" hidden></span>
+        <section id="reviewView" class="study-scroll" hidden>
+    <div class="review-wrap">
+        <header class="study-row"><h2 data-i18n="review"></h2><button class="secondary" id="createCard" data-i18n="createCard"></button></header>
+        <p class="muted" data-i18n="reviewIntro"></p>
+        <div id="reviewSummary" class="study-row" hidden>
+            <span id="reviewStats"></span>
+            <div id="reviewShortcuts" class="study-actions"></div>
+        </div>
+        <p id="reviewWarning" class="muted" role="status" hidden><span data-i18n="reviewOffline"></span> <button id="refreshReview" class="text-link" data-i18n="retry"></button></p>
+        <div id="practice"></div>
+        <header class="study-row">
+            <h3 id="deckTitle"></h3>
+            <input type="search" id="cardSearch" data-i18n-placeholder="findCard" data-i18n-aria-label="findCard">
+            <button class="text-link" id="practiceMatches" hidden></button>
+        </header>
+        <div id="deck"></div>
+        <button id="moreCards" type="button" class="secondary" data-i18n="showMore" hidden></button>
+    </div>
+</section>
+<dialog id="cardDialog" aria-labelledby="cardTitle">
+    <form id="cardForm">
+        <h3 id="cardTitle"></h3>
+        <p class="muted" id="editHint" data-i18n="editHint" hidden></p>
+        <label><span data-i18n="front"></span><textarea id="front" rows="3" required maxlength="50000"></textarea></label>
+        <label><span data-i18n="back"></span><textarea id="back" rows="6" required maxlength="50000"></textarea></label>
+        <p id="cardError" role="alert"></p>
+        <footer><button type="button" id="cancelCard" class="secondary" data-i18n="journalCancel"></button><button class="primary" data-i18n="saveCard"></button></footer>
+    </form>
+</dialog>
+        <section id="full">
+            <h2 data-i18n="full"></h2>
+            <p class="muted" data-i18n="fullHint"></p>
+            <div class="study-actions">
+                <a class="primary" href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer" data-i18n="openLocal"></a>
+                <a class="secondary" href="https://github.com/yushuaiyuan618-web/ai-study-assistant#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="setup"></a>
+            </div>
+        </section>
+    </main>
+    <script src="study.js"></script>
+    <script src="focus.js"></script>
+    <script src="review.js"></script>
+    <script src="browser.js"></script>
+</body>
+</html>

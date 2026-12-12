@@ -113,7 +113,8 @@
         {label:"结合原文生成回答", path:"app/ai_service.py", lines:"L533-L559"},
         {label:"返回回答与引用来源", path:"app/rag_service.py", lines:"L387-L397"}
       ],
-      demo:`<span class="sample-label">项目样例 · 文档问答回放</span><h3>一个回答，如何回到原文？</h3>
+      demo:`<a class="study-launch" href="./study/">在线体验专注计时和复习卡片 <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+        <span class="sample-label">项目样例 · 文档问答回放</span><h3>一个回答，如何回到原文？</h3>
         <div class="demo-controls" aria-label="选择示例问题">
           <button type="button" data-topic="0" aria-pressed="true">训练、验证和测试各做什么？</button><button type="button" data-topic="1" aria-pressed="false">学习率有什么用？</button><button type="button" data-topic="2" aria-pressed="false">怎样识别过拟合？</button>
         </div><p class="answer" aria-live="polite"></p><details class="source"><summary>查看引用原文</summary>
