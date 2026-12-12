@@ -1,115 +1,848 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AI 学习助手网页版。自定义学习时长，制作复习卡片，优先练习容易忘记的问题。">
-    <title>AI 学习助手 · 网页版</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="style.css?v=4d00de4d39f7">
+    <link rel="stylesheet" href="study.css?v=96084d363b8b">
     <link rel="icon" href="logo.svg">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="study.css">
-    <link rel="stylesheet" href="browser.css">
+    <link rel="stylesheet" href="browser.css?v=a132da967993">
 </head>
 <body>
-    <header class="site-bar">
-        <div class="site-wrap">
-            <img src="logo.svg" width="32" height="32" alt="">
-            <strong data-i18n="title"></strong>
-            <a href="../" data-i18n="portfolio"></a>
-            <button class="secondary" type="button" id="language" data-i18n="switchLanguage"></button>
-        </div>
-    </header>
-    <main class="site-wrap">
-        <section class="study-intro">
-            <div>
-                <h1 data-i18n="welcome"></h1>
-                <p data-i18n="instructions"></p>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="logo.svg" width="35" height="35" alt="">
+                <span class="brand-name" data-i18n="appName">AI Study Assistant</span>
             </div>
-            <div class="focus-box">
-    <span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 3-3m3-3 2-2"/></svg><span data-i18n="focus"></span>
-        <button type="button" id="editTimer" aria-haspopup="dialog" data-i18n="editTimer"></button>
-    </span>
-    <div><strong id="timer" role="timer">25:00</strong>
-        <button id="playTimer" type="button" data-i18n-aria-label="startTimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
-        <button id="resetTimer" type="button" data-i18n-aria-label="resetTimer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
-    </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
+                <button class="nav-item active" type="button" data-view="home" aria-current="page">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg>
+                    <span data-i18n="home"></span>
+                </button>
+                <span class="nav-label" data-i18n="tools"></span>
+                <button class="nav-item" type="button" data-view="chat">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                    </svg>
+                    <span data-i18n="aiChat">AI Chat</span>
+                </button>
+                <button class="nav-item" type="button" data-view="explain">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path>
+                        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"></path>
+                    </svg>
+                    <span data-i18n="explain">Explain</span>
+                </button>
+                <button class="nav-item" type="button" data-view="quiz">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M9.5 9a2.7 2.7 0 1 1 4.7 1.8c-1.2 1-2.2 1.4-2.2 3.2"></path>
+                        <path d="M12 17h.01"></path>
+                    </svg>
+                    <span data-i18n="quiz">Quiz</span>
+                </button>
+                <button class="nav-item" type="button" data-view="study-plan">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                        <path d="M16 3v4M8 3v4M3 10h18"></path>
+                    </svg>
+                    <span data-i18n="studyPlan">Study Plan</span>
+                </button>
+                <button class="nav-item" type="button" data-view="documents">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 3h9l4 4v14H6z"></path>
+                        <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+                    </svg>
+                    <span data-i18n="documents">Documents</span>
+                </button>
+                <span class="nav-label" data-i18n="library"></span>
+                <button class="nav-item" type="button" data-view="review">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 5h12M9 2h6m-6 12 2 2 4-4"/></svg>
+                    <span data-i18n="review"></span><span id="dueBadge" hidden></span>
+                </button>
+                <button class="nav-item" type="button" data-view="journal">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h4"></path>
+                    </svg>
+                    <span data-i18n="journal">Learning Journal</span>
+                </button>
+                <button class="nav-item" type="button" data-view="knowledge-map">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="18" r="3"></circle>
+                        <circle cx="19" cy="18" r="3"></circle><path d="m10.5 8-4 7M13.5 8l4 7M8 18h8"></path>
+                    </svg>
+                    <span data-i18n="knowledgeMap">Knowledge Map</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="focus-box">
+                    <span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 3-3m3-3 2-2"/></svg><span data-i18n="focus"></span>
+                        <button type="button" id="editTimer" aria-haspopup="dialog" data-i18n="editTimer"></button>
+                    </span>
+                    <div><strong id="timer" role="timer">25:00</strong>
+                        <button id="playTimer" type="button" data-i18n-aria-label="startTimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+                        <button id="resetTimer" type="button" data-i18n-aria-label="resetTimer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+                    </div>
+                </div>
+                <dialog id="focusDialog" aria-labelledby="focusTitle">
+                    <form id="focusForm">
+                        <header><h2 id="focusTitle" data-i18n="focus"></h2>
+                            <button id="closeTimer" type="button" data-i18n-aria-label="closeTimer">×</button>
+                        </header>
+                        <div class="focus-live">
+                            <strong id="focusClock" role="timer"></strong>
+                            <span id="focusStatus" role="status"></span>
+                            <div><button type="button" id="toggleFocus" class="secondary"></button>
+                                <button type="button" id="resetFocus" class="text-link" data-i18n="resetTimer"></button>
+                            </div>
+                        </div>
+                        <div class="focus-presets">
+                            <button type="button" data-minutes="15"></button>
+                            <button type="button" data-minutes="25"></button>
+                            <button type="button" data-minutes="45"></button>
+                            <button type="button" data-minutes="60"></button>
+                        </div>
+                        <div class="focus-inputs">
+                            <label><span data-i18n="minutes"></span><input type="number" id="focusMinutes" min="0" step="1" required inputmode="numeric"></label>
+                            <label><span data-i18n="seconds"></span><input type="number" id="focusSeconds" min="0" max="59" step="1" required inputmode="numeric"></label>
+                        </div>
+                        <p id="focusHint" class="muted" role="status"></p>
+                        <footer><button class="secondary" type="submit" id="saveFocus" data-i18n="saveTimer"></button>
+                            <button class="primary" type="submit" id="startFocus"></button></footer>
+                    </form>
+                </dialog>
+                <p class="sidebar-footer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5zm-4 9 3 3 5-5"/></svg><span data-i18n="localData"></span></p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-copy">
+                    <button id="toggleSidebar" type="button" data-i18n-aria-label="toggleSidebar" aria-expanded="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/></svg></button>
+                    <h1 id="viewTitle" data-i18n="home"></h1>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" id="newChat" class="text-link" data-i18n="newChat" hidden></button>
+                    <button type="button" id="compactTimer" aria-haspopup="dialog" data-i18n-aria-label="focus">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 3-3m3-3 2-2"/></svg>
+                        <span></span>
+                    </button>
+                    <span class="today"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><time id="today"></time></span>
+                    <label class="visually-hidden" for="mobileViewSelect" data-i18n="mobileNavigationLabel">
+                        Choose mode
+                    </label>
+                    <select class="mobile-view-select" id="mobileViewSelect">
+                        <option value="home" data-i18n="home"></option>
+                        <option value="chat" data-i18n="aiChat">AI Chat</option>
+                        <option value="explain" data-i18n="explain">Explain</option>
+                        <option value="quiz" data-i18n="quiz">Quiz</option>
+                        <option value="study-plan" data-i18n="studyPlan">Study Plan</option>
+                        <option value="documents" data-i18n="documents">Documents</option>
+                        <option value="review" data-i18n="review"></option>
+                        <option value="journal" data-i18n="journal">Learning Journal</option>
+                        <option value="knowledge-map" data-i18n="knowledgeMap">Knowledge Map</option>
+                    </select>
+
+                    <div class="language-switcher" role="group" aria-label="Language selection" data-i18n-aria-label="languageSelection">
+                        <button class="language-button active" type="button" data-language="en" aria-pressed="true">EN</button>
+                        <span aria-hidden="true">/</span>
+                        <button class="language-button" type="button" data-language="zh" aria-pressed="false">中文</button>
+                    </div>
+                </div>
+            </header>
+            <div class="web-bar">
+    <a href="../" data-i18n="portfolio"></a>
+    <span id="webProgress" role="status"></span>
+    <button type="button" id="stopAI" class="text-link" data-i18n="stopAI" hidden></button>
+    <button type="button" id="engineButton" aria-haspopup="dialog"><i></i><span data-i18n="chooseAI"></span></button>
 </div>
-<dialog id="focusDialog" aria-labelledby="focusTitle">
-    <form id="focusForm">
-        <header><h2 id="focusTitle" data-i18n="focus"></h2>
-            <button id="closeTimer" type="button" data-i18n-aria-label="closeTimer">×</button>
-        </header>
-        <div class="focus-live">
-            <strong id="focusClock" role="timer"></strong>
-            <span id="focusStatus" role="status"></span>
-            <div><button type="button" id="toggleFocus" class="secondary"></button>
-                <button type="button" id="resetFocus" class="text-link" data-i18n="resetTimer"></button>
-            </div>
+<p class="muted" role="alert" id="temporary" data-i18n="temporary" hidden></p>
+<dialog id="engineDialog" aria-labelledby="engineTitle">
+    <header class="study-row">
+        <h2 id="engineTitle" data-i18n="chooseAI"></h2>
+        <button type="button" id="closeEngine" data-i18n-aria-label="closeTimer">×</button>
+    </header>
+    <p class="muted" data-i18n="aiHint"></p>
+    <section>
+        <strong data-i18n="deviceTitle"></strong>
+        <p class="muted" data-i18n="deviceInfo"></p>
+        <button type="button" class="primary" id="useDevice" data-i18n="deviceStart"></button>
+    </section>
+    <section>
+        <strong data-i18n="cloudTitle"></strong>
+        <p class="muted" data-i18n="cloudInfo"></p>
+        <div class="study-row">
+            <button type="button" id="useCloud" class="secondary" data-i18n="cloudStart"></button>
+            <a href="https://docs.puter.com/user-pays-model/" target="_blank" rel="noopener noreferrer" data-i18n="cloudTerms"></a>
         </div>
-        <div class="focus-presets">
-            <button type="button" data-minutes="15"></button>
-            <button type="button" data-minutes="25"></button>
-            <button type="button" data-minutes="45"></button>
-            <button type="button" data-minutes="60"></button>
-        </div>
-        <div class="focus-inputs">
-            <label><span data-i18n="minutes"></span><input type="number" id="focusMinutes" min="0" step="1" required inputmode="numeric"></label>
-            <label><span data-i18n="seconds"></span><input type="number" id="focusSeconds" min="0" max="59" step="1" required inputmode="numeric"></label>
-        </div>
-        <p id="focusHint" class="muted" role="status"></p>
-        <footer><button class="secondary" type="submit" id="saveFocus" data-i18n="saveTimer"></button>
-            <button class="primary" type="submit" id="startFocus"></button></footer>
-    </form>
+    </section>
+    <p role="status" id="engineMessage"></p>
+    <a href="https://github.com/yushuaiyuan618-web/ai-study-assistant#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="fullSetup"></a>
 </dialog>
-        </section>
-        <div class="study-row browser-tools">
-            <button type="button" id="examples" class="text-link" data-i18n="examples"></button>
-            <a href="#full" data-i18n="getFull"></a>
-        </div>
-        <p class="muted" id="temporary" role="alert" data-i18n="temporary" hidden></p>
-        <p id="studyNotice" role="status" hidden></p>
-        <span id="dueBadge" aria-hidden="true"></span><span id="reviewHint" hidden></span>
-        <section id="reviewView" class="study-scroll" hidden>
-    <div class="review-wrap">
-        <header class="study-row"><h2 data-i18n="review"></h2><button class="secondary" id="createCard" data-i18n="createCard"></button></header>
-        <p class="muted" data-i18n="reviewIntro"></p>
-        <div id="reviewSummary" class="study-row" hidden>
-            <span id="reviewStats"></span>
-            <div id="reviewShortcuts" class="study-actions"></div>
-        </div>
-        <p id="reviewWarning" class="muted" role="status" hidden><span data-i18n="reviewOffline"></span> <button id="refreshReview" class="text-link" data-i18n="retry"></button></p>
-        <div id="practice"></div>
-        <header class="study-row">
-            <h3 id="deckTitle"></h3>
-            <input type="search" id="cardSearch" data-i18n-placeholder="findCard" data-i18n-aria-label="findCard">
-            <button class="text-link" id="practiceMatches" hidden></button>
-        </header>
-        <div id="deck"></div>
-        <button id="moreCards" type="button" class="secondary" data-i18n="showMore" hidden></button>
+
+            <p class="journal-capture-warning" id="journalCaptureWarning" role="status" hidden></p>
+            <p id="studyNotice" role="status" hidden></p>
+
+            <section id="homeView" class="study-scroll">
+                <div class="dashboard">
+                    <div class="hero">
+                        <h2 data-i18n="homeTitle"></h2>
+                        <p id="homeSubtitle" data-i18n="homeSubtitle"></p>
+                        <form id="homeForm">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6m-3-3h6"/></svg>
+                            <input id="homeInput" type="text" required maxlength="2000" data-i18n-placeholder="homePrompt" data-i18n-aria-label="inputLabel">
+                            <button data-i18n-aria-label="send"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                        </form>
+                    </div>
+                    <h2 class="dash-title" data-i18n="quick"></h2>
+                    <div class="quick-tools">
+                        <button data-open="explain" class="violet">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 22c0-4-5-5-5-11a10 10 0 0 1 20 0c0 6-5 7-5 11z"/><path d="M12 26h8m-6 4h4M16 22v-9m-4-2 4 3 4-3"/></svg>
+                            <strong data-i18n="explain"></strong><small data-i18n="explainHint"></small>
+                        </button>
+                        <button data-open="quiz" class="amber">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="25" rx="4"/><rect x="11" y="2" width="10" height="6" rx="2"/><path d="m11 18 4 4 7-8"/></svg>
+                            <strong data-i18n="quiz"></strong><small data-i18n="quizHint"></small>
+                        </button>
+                        <button data-open="study-plan" class="mint">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="4"/><path d="M10 3v6m12-6v6M3 13h26M10 19h1m5 0h1m5 0h1m-13 5h1m5 0h1"/></svg>
+                            <strong data-i18n="studyPlan"></strong><small data-i18n="planHint"></small>
+                        </button>
+                        <button data-open="documents" class="blue">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5q0-3 3-3h11l7 7v18q0 3-3 3H9q-3 0-3-3z"/><path d="M19 2v9h8M11 16h10m-10 6h7"/></svg>
+                            <strong data-i18n="documents"></strong><small data-i18n="docsHint"></small>
+                        </button>
+                    </div>
+                    <div class="dash-columns">
+                        <section class="dash-panel">
+                            <header><h2 data-i18n="todayTasks"></h2></header>
+                            <button class="task-row" id="quizTask" hidden>
+                                <span class="task-icon amber"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                                <span><strong data-i18n="resumeQuiz"></strong><small id="quizHint"></small></span>
+                            </button>
+                            <button class="task-row" id="reviewTask" data-open="review">
+                                <span class="task-icon violet"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6m2-2v5l3 2"/></svg></span>
+                                <span><strong data-i18n="review"></strong><small id="reviewHint"></small></span>
+                            </button>
+                            <button class="task-row" id="planTask">
+                                <span class="task-icon mint"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+                                <span><strong id="planName"></strong><small id="planHint"></small></span>
+                            </button>
+                        </section>
+                        <section class="dash-panel">
+                            <header><h2 id="recentTitle"></h2><button id="recentMore" class="text-link" data-open="journal" data-i18n="viewAll"></button></header>
+                            <div id="recentList"></div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reviewView" class="study-scroll" hidden>
+                <div class="review-wrap">
+                    <header class="study-row"><h2 data-i18n="review"></h2><button class="secondary" id="createCard" data-i18n="createCard"></button></header>
+                    <p class="muted" data-i18n="reviewIntro"></p>
+                    <div id="reviewSummary" class="study-row" hidden>
+                        <span id="reviewStats"></span>
+                        <div id="reviewShortcuts" class="study-actions"></div>
+                    </div>
+                    <p id="reviewWarning" class="muted" role="status" hidden><span data-i18n="reviewOffline"></span> <button id="refreshReview" class="text-link" data-i18n="retry"></button></p>
+                    <button type="button" class="text-link" id="examples" data-i18n="examples"></button><div id="practice"></div>
+                    <header class="study-row">
+                        <h3 id="deckTitle"></h3>
+                        <input type="search" id="cardSearch" data-i18n-placeholder="findCard" data-i18n-aria-label="findCard">
+                        <button class="text-link" id="practiceMatches" hidden></button>
+                    </header>
+                    <div id="deck"></div>
+                    <button id="moreCards" type="button" class="secondary" data-i18n="showMore" hidden></button>
+                </div>
+            </section>
+            <dialog id="cardDialog" aria-labelledby="cardTitle">
+                <form id="cardForm">
+                    <h3 id="cardTitle"></h3>
+                    <p class="muted" id="editHint" data-i18n="editHint" hidden></p>
+                    <label><span data-i18n="front"></span><textarea id="front" rows="3" required maxlength="50000"></textarea></label>
+                    <label><span data-i18n="back"></span><textarea id="back" rows="6" required maxlength="50000"></textarea></label>
+                    <p id="cardError" role="alert"></p>
+                    <footer><button type="button" id="cancelCard" class="secondary" data-i18n="journalCancel"></button><button class="primary" data-i18n="saveCard"></button></footer>
+                </form>
+            </dialog>
+
+            <section class="chat-area" id="chatArea" aria-label="Chat messages" data-i18n-aria-label="chatMessages" hidden>
+                <div class="welcome-section" id="welcomeSection">
+                    <h2 data-i18n="welcomeTitle">How can I help you learn today?</h2>
+
+                    <div class="suggestion-grid">
+                        <button type="button" class="suggestion-card">
+                            <strong data-i18n="explainConcept">Explain a concept</strong>
+                            <span data-i18n="explainPrompt">Explain gradient descent in simple terms</span>
+                        </button>
+                        <button type="button" class="suggestion-card">
+                            <strong data-i18n="quizPractice">Practice with a quiz</strong>
+                            <span data-i18n="quizPrompt">Create a Python quiz for me</span>
+                        </button>
+                        <button type="button" class="suggestion-card">
+                            <strong data-i18n="makeStudyPlan">Make a study plan</strong>
+                            <span data-i18n="studyPlanPrompt">Create a 7-day machine learning study plan</span>
+                        </button>
+                        <button type="button" class="suggestion-card">
+                            <strong data-i18n="askNotes">Ask about my notes</strong>
+                            <span data-i18n="notesPrompt">Help me understand my study materials</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="message-list"
+                    id="messageList"
+                    role="log"
+                    aria-live="polite"
+                    aria-relevant="additions"
+                ></div>
+            </section>
+
+            <section
+                class="explain-view"
+                id="explainView"
+                aria-labelledby="explainViewTitle"
+                hidden
+            >
+                <div class="explain-container">
+                    <header class="explain-header">
+                        <h2 id="explainViewTitle" data-i18n="explainViewTitle">Explain a Concept</h2>
+                        <p data-i18n="explainViewSubtitle">Turn difficult ideas into clear explanations.</p>
+                    </header>
+
+                    <form class="explain-form" id="explainForm" aria-busy="false">
+                        <label class="explain-label" for="explainTopic" data-i18n="explainTopicLabel">
+                            Topic or question
+                        </label>
+                        <textarea
+                            id="explainTopic"
+                            name="topic"
+                            rows="3"
+                            placeholder="Enter a concept, topic, or question..."
+                            data-i18n-placeholder="explainTopicPlaceholder"
+                        ></textarea>
+
+                        <fieldset class="explain-style-fieldset">
+                            <legend data-i18n="explainStyleLabel">Explanation style</legend>
+                            <div class="explain-style-options">
+                                <button
+                                    class="explain-style-option active"
+                                    type="button"
+                                    data-explain-style="simple"
+                                    aria-pressed="true"
+                                    data-i18n="explainStyleSimple"
+                                >Simple</button>
+                                <button
+                                    class="explain-style-option"
+                                    type="button"
+                                    data-explain-style="detailed"
+                                    aria-pressed="false"
+                                    data-i18n="explainStyleDetailed"
+                                >Detailed</button>
+                                <button
+                                    class="explain-style-option"
+                                    type="button"
+                                    data-explain-style="example"
+                                    aria-pressed="false"
+                                    data-i18n="explainStyleExample"
+                                >With Example</button>
+                            </div>
+                        </fieldset>
+
+                        <button class="explain-submit-button" type="submit" data-i18n="explainSubmit">
+                            Explain
+                        </button>
+                    </form>
+
+                    <p class="explain-message" id="explainMessage" aria-live="polite" hidden></p>
+
+                    <div class="explain-result" id="explainResult" aria-live="polite" hidden>
+                        <div class="explain-output" id="explainOutput"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="quiz-view"
+                id="quizView"
+                aria-labelledby="quizViewTitle"
+                hidden
+            >
+                <div class="quiz-container">
+                    <div id="quizSetupState">
+                        <header class="quiz-header">
+                            <h2 id="quizViewTitle" data-i18n="quizViewTitle">Test Your Understanding</h2>
+                            <p data-i18n="quizViewSubtitle">Generate a short AI quiz on any topic.</p>
+                        </header>
+
+                        <form class="quiz-setup-form" id="quizSetupForm" aria-busy="false">
+                            <label class="quiz-label" for="quizTopic" data-i18n="quizTopicLabel">
+                                Topic
+                            </label>
+                            <textarea
+                                id="quizTopic"
+                                name="topic"
+                                rows="2"
+                                placeholder="Enter a topic to practice..."
+                                data-i18n-placeholder="quizTopicPlaceholder"
+                            ></textarea>
+
+                            <fieldset class="quiz-difficulty-fieldset">
+                                <legend data-i18n="quizDifficultyLabel">Difficulty</legend>
+                                <div class="quiz-difficulty-options">
+                                    <button
+                                        class="quiz-difficulty-option"
+                                        type="button"
+                                        data-quiz-difficulty="easy"
+                                        aria-pressed="false"
+                                        data-i18n="quizDifficultyEasy"
+                                    >Easy</button>
+                                    <button
+                                        class="quiz-difficulty-option active"
+                                        type="button"
+                                        data-quiz-difficulty="medium"
+                                        aria-pressed="true"
+                                        data-i18n="quizDifficultyMedium"
+                                    >Medium</button>
+                                    <button
+                                        class="quiz-difficulty-option"
+                                        type="button"
+                                        data-quiz-difficulty="hard"
+                                        aria-pressed="false"
+                                        data-i18n="quizDifficultyHard"
+                                    >Hard</button>
+                                </div>
+                            </fieldset>
+
+                            <button class="quiz-generate-button" type="submit" data-i18n="quizGenerate">
+                                Generate Quiz
+                            </button>
+                        </form>
+
+                        <p class="quiz-message" id="quizSetupMessage" aria-live="polite" hidden></p>
+                    </div>
+
+                    <div class="quiz-questions-state" id="quizQuestionsState" hidden>
+                        <header class="quiz-run-header">
+                            <div class="study-row">
+                                <h2 id="quizMode" data-i18n="quizQuestionsTitle">Quiz</h2>
+                                <button id="exitQuiz" class="text-link" type="button" data-i18n="exitQuiz"></button>
+                            </div>
+                            <p class="quiz-meta">
+                                <span id="quizTopicDisplay"></span>
+                                <span aria-hidden="true">·</span>
+                                <span id="quizDifficultyDisplay"></span>
+                            </p>
+                        </header>
+
+                        <form id="quizAnswerForm" aria-busy="false">
+                            <div class="quiz-tracker">
+                                <span id="answeredCount" role="status"></span>
+                                <div id="questionSteps"></div>
+                            </div>
+                            <div class="quiz-question-list" id="quizQuestionList"></div>
+                            <p class="quiz-message" id="quizAnswerMessage" aria-live="polite" hidden></p>
+                            <button class="quiz-submit-button" type="submit" data-i18n="quizSubmit">
+                                Submit Quiz
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="quiz-results-state" id="quizResultsState" hidden>
+                        <header class="quiz-results-header">
+                            <p data-i18n="quizScore">Score</p>
+                            <h2 id="quizScoreDisplay">0 / 5</h2>
+                        </header>
+                        <div class="study-row" id="quizFollowUp"></div>
+                        <div class="quiz-result-list" id="quizResultList"></div>
+                        <button class="quiz-new-button" id="quizNewButton" type="button" data-i18n="quizNew">
+                            New Quiz
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="study-plan-view"
+                id="studyPlanView"
+                aria-labelledby="studyPlanViewTitle"
+                hidden
+            >
+                <div class="study-plan-container">
+                    <div id="studyPlanSetupState">
+                        <button class="secondary" id="resumePlan" type="button" data-i18n="resumePlan" hidden></button>
+                        <header class="study-plan-header">
+                            <h2 id="studyPlanViewTitle" data-i18n="studyPlanViewTitle">Build Your Study Plan</h2>
+                            <p data-i18n="studyPlanViewSubtitle">Turn your learning goal into a clear daily roadmap.</p>
+                        </header>
+
+                        <form class="study-plan-form" id="studyPlanForm" aria-busy="false">
+                            <label class="study-plan-label" for="studyPlanGoal" data-i18n="studyPlanGoalLabel">
+                                Learning Goal
+                            </label>
+                            <textarea
+                                id="studyPlanGoal"
+                                name="goal"
+                                rows="3"
+                                placeholder="What do you want to learn or achieve?"
+                                data-i18n-placeholder="studyPlanGoalPlaceholder"
+                            ></textarea>
+
+                            <fieldset class="study-plan-fieldset">
+                                <legend data-i18n="studyPlanLevelLabel">Current Level</legend>
+                                <div class="study-plan-options">
+                                    <button
+                                        class="study-plan-option active"
+                                        type="button"
+                                        data-study-level="beginner"
+                                        aria-pressed="true"
+                                        data-i18n="studyPlanLevelBeginner"
+                                    >Beginner</button>
+                                    <button
+                                        class="study-plan-option"
+                                        type="button"
+                                        data-study-level="intermediate"
+                                        aria-pressed="false"
+                                        data-i18n="studyPlanLevelIntermediate"
+                                    >Intermediate</button>
+                                    <button
+                                        class="study-plan-option"
+                                        type="button"
+                                        data-study-level="advanced"
+                                        aria-pressed="false"
+                                        data-i18n="studyPlanLevelAdvanced"
+                                    >Advanced</button>
+                                </div>
+                            </fieldset>
+
+                            <label class="study-plan-label" for="studyPlanDailyMinutes" data-i18n="studyPlanTimeLabel">
+                                Daily Study Time
+                            </label>
+                            <div class="study-plan-time-input">
+                                <input
+                                    id="studyPlanDailyMinutes"
+                                    name="daily_minutes"
+                                    type="number"
+                                    min="15"
+                                    max="480"
+                                    step="15"
+                                    value="60"
+                                >
+                                <span data-i18n="minutesShort">min</span>
+                            </div>
+
+                            <fieldset class="study-plan-fieldset">
+                                <legend data-i18n="studyPlanDurationLabel">Plan Duration</legend>
+                                <div class="study-plan-options">
+                                    <button
+                                        class="study-plan-option active"
+                                        type="button"
+                                        data-study-duration="7"
+                                        aria-pressed="true"
+                                        data-i18n="studyPlanDurationSeven"
+                                    >7 Days</button>
+                                    <button
+                                        class="study-plan-option"
+                                        type="button"
+                                        data-study-duration="30"
+                                        aria-pressed="false"
+                                        data-i18n="studyPlanDurationThirty"
+                                    >30 Days</button>
+                                </div>
+                            </fieldset>
+
+                            <p class="muted" data-i18n="planStorage"></p>
+                            <button class="study-plan-generate-button" type="submit" data-i18n="studyPlanGenerate">
+                                Generate Plan
+                            </button>
+                        </form>
+
+                        <p class="study-plan-message" id="studyPlanMessage" aria-live="polite" hidden></p>
+                    </div>
+
+                    <div class="study-plan-result-state" id="studyPlanResultState" hidden>
+                        <header class="study-plan-result-header">
+                            <h2 id="studyPlanTitle"></h2>
+                            <p id="studyPlanOverview"></p>
+                        </header>
+
+                        <div class="study-plan-meta">
+                            <p class="study-plan-meta-item">
+                                <strong class="study-plan-meta-label" data-i18n="studyPlanLevelLabel">Current Level</strong>
+                                <span class="study-plan-meta-value" id="studyPlanLevelDisplay"></span>
+                            </p>
+                            <p class="study-plan-meta-item">
+                                <strong class="study-plan-meta-label" data-i18n="studyPlanTimeLabel">Daily Study Time</strong>
+                                <span class="study-plan-meta-value" id="studyPlanTimeDisplay"></span>
+                            </p>
+                            <p class="study-plan-meta-item">
+                                <strong class="study-plan-meta-label" data-i18n="studyPlanDurationLabel">Plan Duration</strong>
+                                <span class="study-plan-meta-value" id="studyPlanDurationDisplay"></span>
+                            </p>
+                        </div>
+
+                        <div class="study-row"><strong id="planProgress"></strong><button class="secondary" id="nextTask" data-i18n="nextTask"></button></div>
+                        <progress id="taskProgress" aria-labelledby="planProgress"></progress>
+                        <button class="secondary" id="retryPlan" data-i18n="retry" hidden></button>
+                        <div class="study-plan-day-list" id="studyPlanDayList"></div>
+                        <button class="secondary" id="deletePlan" data-i18n="deletePlan"></button>
+                        <button class="study-plan-new-button" id="studyPlanNewButton" type="button" data-i18n="studyPlanNew">
+                            Create New Plan
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="documents-view"
+                id="documentsView"
+                aria-labelledby="documentsViewTitle"
+                hidden
+            >
+                <div class="documents-container">
+                    <header class="documents-header">
+                        <h2 id="documentsViewTitle" data-i18n="documentsViewTitle">Study Materials</h2>
+                        <p data-i18n="documentsViewSubtitle">
+                            Upload your notes or documents to prepare them for AI-powered learning.
+                        </p>
+                    </header>
+
+                    <form class="document-upload-form" id="documentUploadForm" aria-busy="false">
+                        <div class="document-upload-panel">
+                            <div>
+                                <h3 data-i18n="documentUploadTitle">Upload Document</h3>
+                                <p id="documentSupportedTypes" data-i18n="documentSupportedTypes">Supported: PDF, TXT, MD</p>
+                            </div>
+
+                            <label class="document-input-label" for="documentInput" data-i18n="documentChooseFile">
+                                Choose File
+                            </label>
+                            <input
+                                class="document-input"
+                                id="documentInput"
+                                name="file"
+                                type="file"
+                                accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+                                aria-describedby="documentSupportedTypes documentSizeLimit"
+                            >
+                            <p class="document-size-limit" id="documentSizeLimit" data-i18n="documentSizeLimit">
+                                Maximum file size: 10 MB
+                            </p>
+                            <button class="document-upload-button" type="submit" data-i18n="documentUploadAction">
+                                Upload
+                            </button>
+                        </div>
+                    </form>
+
+                    <p class="document-message" id="documentMessage" aria-live="polite" hidden></p>
+                    <p class="muted" id="documentSync" role="status" hidden></p>
+
+                    <p class="document-empty-state" id="documentEmptyState" data-i18n="documentEmptyState">
+                        No documents uploaded yet. Upload a file to start asking questions.
+                    </p>
+
+                    <section class="document-list-section" id="documentListSection" hidden>
+                        <h3 data-i18n="documentListTitle">Uploaded Documents</h3>
+                        <div class="document-list" id="documentList"></div>
+                    </section>
+
+                    <section class="document-ask-section" id="documentAskSection" aria-labelledby="documentAskTitle" hidden>
+                        <header class="document-ask-header">
+                            <h3 id="documentAskTitle" data-i18n="documentAskTitle">Ask Your Materials</h3>
+                            <p data-i18n="documentAskDescription">
+                                Ask a question using the selected documents as sources.
+                            </p>
+                        </header>
+
+                        <form class="document-ask-form" id="documentAskForm" aria-busy="false">
+                            <label class="visually-hidden" for="documentQuestion" data-i18n="documentQuestionLabel">
+                                Question about your documents
+                            </label>
+                            <textarea
+                                id="documentQuestion"
+                                maxlength="2000"
+                                name="question"
+                                rows="3"
+                                placeholder="Ask a question about your documents..."
+                                data-i18n-placeholder="documentQuestionPlaceholder"
+                            ></textarea>
+                            <button class="document-ask-button" type="submit" data-i18n="documentAskAction">
+                                Ask
+                            </button>
+                        </form>
+
+                        <p class="document-ask-message" id="documentAskMessage" aria-live="polite" hidden></p>
+
+                        <article class="document-answer" id="documentAnswer" aria-live="polite" hidden>
+                            <h3 data-i18n="documentAnswerTitle">Answer</h3>
+                            <div class="document-answer-output markdown-content" id="documentAnswerOutput"></div>
+                            <section class="document-sources" id="documentSources" hidden>
+                                <h4 data-i18n="documentSourcesTitle">Sources</h4>
+                                <ol id="documentSourceList"></ol>
+                            </section>
+                        </article>
+                    </section>
+                </div>
+            </section>
+
+            <section class="journal-view" id="journalView" aria-labelledby="journalTitle" hidden>
+                <div class="journal-container">
+                    <header class="journal-heading">
+                        <h2 id="journalTitle" data-i18n="journal">Learning Journal</h2>
+                        <p data-i18n="journalSubtitle">Revisit what you learned. Keep the difficult questions close.</p>
+                    </header>
+                    <label class="journal-record-toggle">
+                        <input type="checkbox" id="journalAutoRecord" disabled>
+                        <span data-i18n="journalAutoRecord">Automatically save successful answers</span>
+                    </label>
+                    <p class="journal-hint" data-i18n="journalLocalHint">Chat, Explain and document answers are saved on this computer.</p>
+                    <dl class="journal-stats">
+                        <div><dt data-i18n="journalTotal">Total records</dt><dd id="journalTotal">0</dd></div>
+                        <div><dt data-i18n="journalNormal">Regular records</dt><dd id="journalNormal">0</dd></div>
+                        <div><dt data-i18n="journalStarred">Important difficulties</dt><dd id="journalStarred">0</dd></div>
+                    </dl>
+                    <form class="journal-filters" id="journalFilters">
+                        <label class="journal-search"><span data-i18n="journalSearch">Find in questions and answers</span>
+                            <input type="search" id="journalSearch" maxlength="200" autocomplete="off">
+                        </label>
+                        <label><span data-i18n="journalShow">Show</span>
+                            <select id="journalKind">
+                                <option value="all" data-i18n="journalAll">All records</option>
+                                <option value="starred" data-i18n="journalStarred">Important difficulties</option>
+                                <option value="normal" data-i18n="journalNormal">Regular records</option>
+                            </select>
+                        </label>
+                        <label><span data-i18n="journalFrom">From</span><input type="date" id="journalFrom"></label>
+                        <label><span data-i18n="journalTo">Through</span><input type="date" id="journalTo"></label>
+                        <label><span data-i18n="journalOrder">Order</span>
+                            <select id="journalOrder">
+                                <option value="newest" data-i18n="journalNewest">Newest first</option>
+                                <option value="oldest" data-i18n="journalOldest">Oldest first</option>
+                            </select>
+                        </label>
+                        <button class="journal-secondary" type="reset" data-i18n="journalReset">Reset filters</button>
+                    </form>
+                    <div class="journal-toolbar">
+                        <label class="visually-hidden" for="journalExportScope" data-i18n="journalExportScope">Export scope</label>
+                        <select id="journalExportScope">
+                            <option value="filtered" data-i18n="journalExportFiltered">Current filter (all matching records)</option>
+                            <option value="all" data-i18n="journalExportAll">All records</option>
+                        </select>
+                        <button class="journal-export" id="journalExport" type="button" data-i18n="journalExport" disabled>Export PDF</button>
+                        <button class="journal-secondary" id="journalRefresh" type="button" data-i18n="journalRefresh">Refresh</button>
+                        <button class="journal-secondary journal-clear" id="journalClear" type="button" data-i18n="journalClear" disabled>Clear all records</button>
+                    </div>
+                    <p class="journal-message" id="journalMessage" role="status" hidden></p>
+                    <p class="journal-empty" id="journalEmpty" data-i18n="journalEmpty" hidden>No records match this view yet.</p>
+                    <div id="journalList"></div>
+                    <nav class="journal-pagination" aria-label="Journal pages" data-i18n-aria-label="journalPages">
+                        <button class="journal-secondary" id="journalPrevious" type="button" data-i18n="journalPrevious" disabled>Previous</button>
+                        <span id="journalPageStatus" aria-live="polite"></span>
+                        <button class="journal-secondary" id="journalNext" type="button" data-i18n="journalNext" disabled>Next</button>
+                    </nav>
+                </div>
+            </section>
+
+            <section class="knowledge-map-view" id="knowledgeMapView" aria-labelledby="knowledgeMapTitle" hidden>
+                <div class="knowledge-map-container">
+                    <header class="knowledge-map-heading">
+                        <h2 id="knowledgeMapTitle" data-i18n="knowledgeMap">Knowledge Map</h2>
+                        <p data-i18n="mapSubtitle">Explore the knowledge taking shape through your learning.</p>
+                    </header>
+                    <div class="map-toolbar">
+                        <label class="map-topic-label" for="mapTopic"><span data-i18n="mapTopic">Topic</span>
+                            <select id="mapTopic" disabled></select>
+                        </label>
+                        <div class="map-mode-options" role="group" aria-label="Map mode" data-i18n-aria-label="mapMode">
+                            <button type="button" data-map-mode="mind" aria-pressed="true" class="active" data-i18n="mapMind">Mind Map</button>
+                            <button type="button" data-map-mode="graph" aria-pressed="false" data-i18n="mapGraph">Knowledge Graph</button>
+                        </div>
+                        <button class="map-button" id="mapRefresh" type="button" data-i18n="mapRefresh">Refresh data</button>
+                    </div>
+                    <form class="map-search" id="mapSearchForm" role="search">
+                        <label class="visually-hidden" for="mapSearch" data-i18n="mapSearch">Find a concept by name, alias or keyword</label>
+                        <input type="search" id="mapSearch" autocomplete="off" data-i18n-placeholder="mapSearch" placeholder="Find a concept by name, alias or keyword" disabled>
+                        <button class="map-button" id="mapSearchButton" type="submit" data-i18n="mapFind" disabled>Find</button>
+                        <label class="visually-hidden" for="mapNodeSelect" data-i18n="mapConcepts">Concepts in this topic</label>
+                        <select id="mapNodeSelect" disabled></select>
+                    </form>
+                    <p class="map-status" id="mapStatus" role="status" hidden></p>
+                    <p class="map-note" id="mapNote" hidden></p>
+                    <div class="map-workspace" id="mapWorkspace" hidden>
+                        <div class="map-canvas-panel">
+                            <div class="map-controls" role="group" aria-label="Map controls" data-i18n-aria-label="mapControls">
+                                <button class="map-button" id="mapZoomIn" type="button" aria-label="Zoom in" data-i18n-aria-label="mapZoomIn">+</button>
+                                <button class="map-button" id="mapZoomOut" type="button" aria-label="Zoom out" data-i18n-aria-label="mapZoomOut">−</button>
+                                <button class="map-button" id="mapFit" type="button" data-i18n="mapFit">Fit</button>
+                                <button class="map-button" id="mapReset" type="button" data-i18n="mapReset">Reset view</button>
+                                <button class="map-button" id="mapToggleBranch" type="button" hidden></button>
+                            </div>
+                            <div class="map-canvas" id="mapCanvas" role="img" aria-label="Interactive knowledge map" data-i18n-aria-label="mapCanvas"></div>
+                            <p class="map-hint" data-i18n="mapHint">Drag to pan or move a node. Scroll or pinch to zoom. Use the concept list to select with a keyboard.</p>
+                        </div>
+                        <aside class="map-detail" id="mapDetail" aria-labelledby="mapDetailTitle">
+                            <div class="map-detail-heading">
+                                <h3 id="mapDetailTitle" data-i18n="mapDetails">Concept details</h3>
+                                <button class="map-button" id="mapCloseDetail" type="button" aria-label="Clear selection" data-i18n-aria-label="mapClose">×</button>
+                            </div>
+                            <div id="mapDetailContent" aria-live="polite"></div>
+                        </aside>
+                    </div>
+                    <ul class="map-legend" id="mapLegend" aria-label="Relationship legend" data-i18n-aria-label="mapLegend" hidden></ul>
+                </div>
+            </section>
+
+            <dialog class="journal-confirm" id="journalClearDialog" aria-labelledby="journalClearTitle">
+                <form method="dialog">
+                    <h3 id="journalClearTitle" data-i18n="journalClearTitle">Clear your learning journal?</h3>
+                    <p data-i18n="journalClearDescription">This permanently deletes every record, including hidden or filtered records.</p>
+                    <div class="journal-dialog-actions">
+                        <button class="journal-secondary" value="cancel" data-i18n="journalCancel" autofocus>Cancel</button>
+                        <button class="journal-danger" value="confirm" data-i18n="journalConfirmClear">Delete all records</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <footer class="input-area" id="chatInputArea" hidden>
+                <form class="chat-form" id="chatForm" aria-busy="false">
+                    <label class="visually-hidden" for="messageInput" data-i18n="inputLabel">Study question</label>
+                    <textarea
+                        id="messageInput"
+                        name="message"
+                        rows="1"
+                        placeholder="Ask anything about your studies..."
+                        data-i18n-placeholder="inputPlaceholder"
+                    ></textarea>
+                    <button class="send-button" type="submit" data-i18n="send">Send</button>
+                </form>
+                <p class="input-hint" data-i18n="inputHint">Press Enter to send · Shift + Enter for a new line</p>
+            </footer>
+        </main>
     </div>
-</section>
-<dialog id="cardDialog" aria-labelledby="cardTitle">
-    <form id="cardForm">
-        <h3 id="cardTitle"></h3>
-        <p class="muted" id="editHint" data-i18n="editHint" hidden></p>
-        <label><span data-i18n="front"></span><textarea id="front" rows="3" required maxlength="50000"></textarea></label>
-        <label><span data-i18n="back"></span><textarea id="back" rows="6" required maxlength="50000"></textarea></label>
-        <p id="cardError" role="alert"></p>
-        <footer><button type="button" id="cancelCard" class="secondary" data-i18n="journalCancel"></button><button class="primary" data-i18n="saveCard"></button></footer>
-    </form>
-</dialog>
-        <section id="full">
-            <h2 data-i18n="full"></h2>
-            <p class="muted" data-i18n="fullHint"></p>
-            <div class="study-actions">
-                <a class="primary" href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer" data-i18n="openLocal"></a>
-                <a class="secondary" href="https://github.com/yushuaiyuan618-web/ai-study-assistant#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="setup"></a>
-            </div>
-        </section>
-    </main>
-    <script src="study.js"></script>
-    <script src="focus.js"></script>
-    <script src="review.js"></script>
-    <script src="browser.js"></script>
+
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="vendor/cytoscape/cytoscape-3.35.0.min.js"></script>
+    <script src="journal.js?v=2861af2681d6"></script>
+    <script src="knowledge-map.js?v=94995334857a"></script>
+    <script src="study.js?v=13b5e035965b"></script>
+    <script src="focus.js?v=dd4def078014"></script>
+    <script src="review.js?v=61a5657f4e0b"></script>
+    <script src="plan.js?v=14ce8663dec8"></script>
+    <script src="practice.js?v=005da57ffb8c"></script>
+    <script src="browser.js?v=1443cfc47340"></script>
+    <script src="inference.js?v=8ed646c51b73"></script>
+    <script src="lessons.js?v=d4c4d8ffd084"></script>
+    <script src="materials.js?v=d8b60cda897c"></script>
+    <script src="records.js?v=3d40dccd2c00"></script>
+    <script src="requests.js?v=2794ecc4fa6a"></script>
+    <script src="script.js?v=d00a7487d491"></script>
 </body>
 </html>

@@ -140,7 +140,7 @@ function notifyStudy(key, count) {
 }
 
 async function studyApi(path, method = "GET", body) {
-    const response = await fetch("/api/study/" + path, {
+    const response = await webRequest("/api/study/" + path, {
         method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
     });
     if (!response.ok) {
