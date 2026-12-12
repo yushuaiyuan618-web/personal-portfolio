@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css?v=86335ab2c885">
     <link rel="stylesheet" href="study.css?v=96084d363b8b">
     <link rel="icon" href="logo.svg">
-    <link rel="stylesheet" href="browser.css?v=a132da967993">
+    <link rel="stylesheet" href="browser.css?v=303818058491">
 </head>
 <body>
     <div class="app-layout">
@@ -662,7 +662,17 @@
                             </p>
                         </header>
 
-                        <form class="document-ask-form" id="documentAskForm" aria-busy="false">
+                        <aside class="search-mode">
+    <label>
+        <input id="deepSearch" type="checkbox" aria-describedby="deepInfo deepProvider">
+        <strong data-i18n="deepSearch"></strong>
+        <span>BGE-M3 + BM25 + SAG2</span>
+    </label>
+    <p id="deepInfo" data-i18n="deepInfo"></p>
+    <p id="deepProvider" data-i18n="deepDevice"></p>
+    <output id="deepStatus" hidden></output>
+</aside>
+<form class="document-ask-form" id="documentAskForm" aria-busy="false">
                             <label class="visually-hidden" for="documentQuestion" data-i18n="documentQuestionLabel">
                                 Question about your documents
                             </label>
@@ -837,10 +847,13 @@
     <script src="review.js?v=61a5657f4e0b"></script>
     <script src="plan.js?v=14ce8663dec8"></script>
     <script src="practice.js?v=005da57ffb8c"></script>
-    <script src="browser.js?v=1443cfc47340"></script>
-    <script src="inference.js?v=8ed646c51b73"></script>
+    <script src="browser.js?v=7f44f27e0de2"></script>
+    <script src="model-cache.js?v=f773c7f8ac87"></script>
+    <script src="inference.js?v=f24a21af8930"></script>
     <script src="lessons.js?v=d4c4d8ffd084"></script>
-    <script src="materials.js?v=282e113c623e"></script>
+    <script src="materials.js?v=95f6a0227cd4"></script>
+    <script src="sag2.js?v=c8bdbb878ec5"></script>
+    <script src="retrieval.js?v=dd21bc54bb90"></script>
     <script src="records.js?v=3d40dccd2c00"></script>
     <script src="requests.js?v=e5b979dba431"></script>
     <script src="script.js?v=7a7b8a045a49"></script>
