@@ -104,8 +104,8 @@
   const projects = {
     ai: {
       number:"01", english:"AI ENGINEERING", title:"AI 学习助手",
-      intro:"直接在网页里提问、生成测验、制定计划，或上传笔记并核对回答的引用。可以让模型在浏览器内运行，也可以授权使用云端 AI，无需安装 Ollama。",
-      skills:["本地推理","文档检索","双语交互"],
+      intro:"选择免费云端即可提问、生成测验或制定计划，免登录、免下载模型。试试两份示例笔记，看看 AI 如何跨资料查找依据。共享算力忙时需排队，私密资料可选择本机运行。",
+      skills:["云端与本机推理","混合检索","双语交互"],
       repo: studyRepo,
       files: [
         {label:"检索相关段落", path:"app/rag_service.py", lines:"L289-L322"},

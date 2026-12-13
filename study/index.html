@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css?v=86335ab2c885">
     <link rel="stylesheet" href="study.css?v=96084d363b8b">
     <link rel="icon" href="logo.svg">
-    <link rel="stylesheet" href="browser.css?v=303818058491">
+    <link rel="stylesheet" href="browser.css?v=61597febfa47">
 </head>
 <body>
     <div class="app-layout">
@@ -160,7 +160,7 @@
     <a href="../" data-i18n="portfolio"></a>
     <span id="webProgress" role="status"></span>
     <button type="button" id="stopAI" class="text-link" data-i18n="stopAI" hidden></button>
-    <button type="button" id="engineButton" aria-haspopup="dialog"><i></i><span data-i18n="chooseAI"></span></button>
+    <button type="button" id="engineButton" aria-haspopup="dialog"><i></i><span data-i18n="tryCloud"></span></button>
 </div>
 <p class="muted" role="alert" id="temporary" data-i18n="temporary" hidden></p>
 <dialog id="engineDialog" aria-labelledby="engineTitle">
@@ -170,9 +170,14 @@
     </header>
     <p class="muted" data-i18n="aiHint"></p>
     <section>
+        <strong data-i18n="hostedTitle"></strong>
+        <p class="muted" data-i18n="hostedInfo"></p>
+        <button type="button" class="primary" id="useHosted" data-i18n="hostedStart"></button>
+    </section>
+    <section>
         <strong data-i18n="deviceTitle"></strong>
         <p class="muted" data-i18n="deviceInfo"></p>
-        <button type="button" class="primary" id="useDevice" data-i18n="deviceStart"></button>
+        <button type="button" class="secondary" id="useDevice" data-i18n="deviceStart"></button>
     </section>
     <section>
         <strong data-i18n="cloudTitle"></strong>
@@ -649,6 +654,7 @@
                         No documents uploaded yet. Upload a file to start asking questions.
                     </p>
 
+                    <button type="button" class="text-link" id="sampleNotes" data-i18n="sampleNotes"></button>
                     <section class="document-list-section" id="documentListSection" hidden>
                         <h3 data-i18n="documentListTitle">Uploaded Documents</h3>
                         <div class="document-list" id="documentList"></div>
@@ -669,7 +675,7 @@
         <span>BGE-M3 + BM25 + SAG2</span>
     </label>
     <p id="deepInfo" data-i18n="deepInfo"></p>
-    <p id="deepProvider" data-i18n="deepDevice"></p>
+    <p id="deepProvider" data-i18n="deepChoose"></p>
     <output id="deepStatus" hidden></output>
 </aside>
 <form class="document-ask-form" id="documentAskForm" aria-busy="false">
@@ -847,13 +853,14 @@
     <script src="review.js?v=61a5657f4e0b"></script>
     <script src="plan.js?v=14ce8663dec8"></script>
     <script src="practice.js?v=005da57ffb8c"></script>
-    <script src="browser.js?v=7f44f27e0de2"></script>
+    <script src="browser.js?v=db7f89425d73"></script>
     <script src="model-cache.js?v=f773c7f8ac87"></script>
-    <script src="inference.js?v=f24a21af8930"></script>
+    <script src="hosted.js?v=7e52145efb83"></script>
+    <script src="inference.js?v=67b4719c5539"></script>
     <script src="lessons.js?v=d4c4d8ffd084"></script>
-    <script src="materials.js?v=95f6a0227cd4"></script>
-    <script src="sag2.js?v=c8bdbb878ec5"></script>
-    <script src="retrieval.js?v=dd21bc54bb90"></script>
+    <script src="materials.js?v=91fc09e25cf8"></script>
+    <script src="sag2.js?v=69de9b0ec7dd"></script>
+    <script src="retrieval.js?v=3ba8cf4985f9"></script>
     <script src="records.js?v=3d40dccd2c00"></script>
     <script src="requests.js?v=e5b979dba431"></script>
     <script src="script.js?v=7a7b8a045a49"></script>
