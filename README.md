@@ -6,5 +6,5 @@ This repository contains a public personal portfolio website for academic, tutor
 
 For academic, tutoring, or AI education collaboration, please contact me via email:
 
-2863488110@qq.com
+yushuaiyuan618@gmail.com
 
